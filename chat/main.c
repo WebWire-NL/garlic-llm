@@ -2928,7 +2928,11 @@ int main(void) {
 #endif
 #endif
     boot_report();
+#ifdef GARLIC_4B
+    int ext_ask = 0;   // (this build never consumes eng_ext_addr: avoid the second-block worker entirely)
+#else
     int ext_ask = 1;   // (a second block of direct memory, when the console's side has one)
+#endif
 #ifndef GARLIC_4B
     ext_own = sceKernelIsNeoMode() == 1;   // (a PS4 Pro in Neo mode: the block is the program's own, ext_own_open)
     if (!ext_own) {   // (one try: a start that ends before the GPU self-test with the block in hand makes the next one go without)
